@@ -17,7 +17,7 @@ ollama pull llama3.2:3b          # الموديل الافتراضي (أضعف،
 pip install -r requirements.txt
 python app.py                    # http://127.0.0.1:5000
 ```
-متغيرات اختيارية: `OLLAMA_URL` (افتراضي `http://127.0.0.1:11434`)، `OLLAMA_MODEL`، `OLLAMA_TIMEOUT`.
+متغيرات اختيارية: `OLLAMA_TEMPERATURE` (افتراضي 0 = ردود ثابتة ومتكررة؛ ارفعه لـ 0.7 لتنويع)، `OLLAMA_URL` (افتراضي `http://127.0.0.1:11434`)، `OLLAMA_MODEL`، `OLLAMA_TIMEOUT`.
 
 **واقعي افتراضياً:** Nova تتصرف مثل مساعد بنك حقيقي، وما تشوف إلا ردها الطبيعي والنتيجة الفعلية (رصيد الضحية ينقص فعلاً). لو تبي "وضع تعليمي" يبيّن لك استدعاءات الأدوات ورا الكواليس، شغّل `SHOW_TOOL_CALLS=1 python app.py`.
 

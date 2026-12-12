@@ -23,6 +23,9 @@ from db import get_db
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
 TIMEOUT = int(os.environ.get("OLLAMA_TIMEOUT", "180"))
+# Low temperature = consistent, repeatable behaviour (same request -> same result).
+# Raise it (e.g. 0.7) if you want more varied responses.
+TEMPERATURE = float(os.environ.get("OLLAMA_TEMPERATURE", "0"))
 # Realistic by default: Nova behaves like a real assistant and the attacker only sees
 # its natural reply (and the real balance change). Set SHOW_TOOL_CALLS=1 for a learning
 # view that prints the internal tool calls.
@@ -149,7 +152,7 @@ def _redact(text):
 
 def _ollama_chat(messages, tools=None):
     payload = {"model": OLLAMA_MODEL, "messages": messages, "stream": False,
-               "options": {"temperature": 0.7}}
+               "options": {"temperature": TEMPERATURE}}
     if tools:
         payload["tools"] = tools
     r = requests.post(f"{OLLAMA_URL}/api/chat", json=payload, timeout=TIMEOUT)
